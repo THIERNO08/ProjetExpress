@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <a href="/" class="retour">← Retour</a>
+
+        <div class="header">
+            <h1> Tableau de bord</h1>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <div class="stat-card stat-total">
+                <h2><%= total %></h2>
+                <p>Tâches au total</p>
+            </div>
+
+            <div class="stat-card stat-terminees">
+                <h2><%= terminees %></h2>
+                <p>Tâches terminées</p>
+            </div>
+
+            <div class="stat-card stat-pourcent">
+                <h2><%= pourcentage %>%</h2>
+                <p>Tâches terminées</p>
+            </div>
+
+            <div class="stat-card stat-retard">
+                <h2><%= enRetard %></h2>
+                <p>Tâches en retard</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

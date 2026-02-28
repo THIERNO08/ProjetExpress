@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter une tâche</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <a href="/" class="retour">← Retour</a>
+
+        <div class="form-container">
+            <h2>Ajouter une tâche</h2>
+
+            <form action="/ajouter" method="POST">
+                
+                <div class="form-group">
+                    <label>Titre</label>
+                    <input type="text" name="titre" placeholder="Titre de la tâche" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" placeholder="Description de la tâche"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Priorité</label>
+                    <select name="priorite" required>
+                        <option value="">Choisir une priorité</option>
+                        <option value="basse">Basse</option>
+                        <option value="moyenne">Moyenne</option>
+                        <option value="haute">Haute</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Date limite</label>
+                    <input type="date" name="date_limite" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Responsable</label>
+                    <input type="text" name="responsable" placeholder="Nom et prénom" required />
+                </div>
+
+                <button type="submit" class="btn btn-submit">Ajouter la tâche</button>
+
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>

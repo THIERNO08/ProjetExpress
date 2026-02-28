@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Tâches</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- HEADER -->
+        <div class="header">
+            <h1>Gestion des Tâches</h1>
+            <div class="header-buttons">
+                <a href="/ajouter" class="btn btn-ajouter">+ Ajouter une tâche</a>
+                <a href="/dashboard" class="btn btn-dashboard">📊 Dashboard</a>
+            </div>
+        </div>
+
+        <!-- RECHERCHE ET FILTRES -->
+        <form action="/" method="GET" class="filtres">
+            <input 
+                type="text" 
+                name="search" 
+                placeholder="Rechercher une tâche..." 
+                value="<%= search %>"
+            />
+            <select name="statut">
+                <option value="">Tous les statuts</option>
+                <option value="à faire" <%= statut === 'à faire' ? 'selected' : '' %>>À faire</option>
+                <option value="en cours" <%= statut === 'en cours' ? 'selected' : '' %>>En cours</option>
+                <option value="terminée" <%= statut === 'terminée' ? 'selected' : '' %>>Terminée</option>
+            </select>
+            <select name="priorite">
+                <option value="">Toutes les priorités</option>
+                <option value="basse" <%= priorite === 'basse' ? 'selected' : '' %>>Basse</option>
+                <option value="moyenne" <%= priorite === 'moyenne' ? 'selected' : '' %>>Moyenne</option>
+                <option value="haute" <%= priorite === 'haute' ? 'selected' : '' %>>Haute</option>
+            </select>
+            <button type="submit" class="btn btn-filtrer">Filtrer</button>
+            <a href="/" class="btn btn-reset">Réinitialiser</a>
+        </form>
+
+        <!-- LISTE DES TÂCHES -->
+        <% if (taches.length === 0) { %>
+            <p class="aucune-tache">Aucune tâche trouvée</p>
+        <% } else { %>
+            <% taches.forEach(tache => { %>
+
+                <!-- ALERTE RETARD -->
+                <% 
+                    let enRetard = tache.statut !== 'terminée' && new Date(tache.date_limite) < new Date();
+                %>
+                <% if (enRetard) { %>
+                    <div class="alerte-retard">
+                        ⚠️ La tâche "<%= tache.titre %>" est en retard !
+                    </div>
+                <% } %>
+
+                <!-- CARTE TÂCHE -->
+                <div class="tache-card <%= tache.statut === 'à faire' ? 'statut-afaire' : tache.statut === 'en cours' ? 'statut-encours' : 'statut-terminee' %>">
+                    
+                    <div class="tache-info">
+                        <h3><%= tache.titre %></h3>
+                        <p><%= tache.description %></p>
+                        <p><strong>Responsable :</strong> <%= tache.responsable %></p>
+                        <p><strong>Date limite :</strong> <%= new Date(tache.date_limite).toLocaleDateString('fr-FR') %></p>
+                    </div>
+
+                    <div class="tache-badges">
+                        <!-- BADGE PRIORITÉ -->
+                        <span class="badge priorite-<%= tache.priorite %>">
+                            <%= tache.priorite %>
+                        </span>
+                        <!-- BADGE STATUT -->
+                        <span class="badge statut-badge">
+                            <%= tache.statut %>
+                        </span>
+                    </div>
+
+                    <div class="tache-actions">
+                        <!-- CHANGER STATUT -->
+                        <% if (tache.statut !== 'terminée') { %>
+                            <a href="/statut/<%= tache.id %>" class="btn btn-statut">
+                                <%= tache.statut === 'à faire' ? '▶ En cours' : '✔ Terminer' %>
+                            </a>
+                        <% } %>
+
+                        <!-- MODIFIER -->
+                        <% if (tache.statut !== 'terminée') { %>
+                            <a href="/modifier/<%= tache.id %>" class="btn btn-modifier">✏️ Modifier</a>
+                        <% } %>
+
+                        <!-- SUPPRIMER -->
+                        <a href="/supprimer/<%= tache.id %>" class="btn btn-supprimer" onclick="return confirm('Supprimer cette tâche ?')">🗑️ Supprimer</a>
+                    </div>
+
+                </div>
+
+            <% }) %>
+        <% } %>
+
+    </div>
+
+</body>
+</html>
