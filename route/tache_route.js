@@ -3,7 +3,6 @@ const router = express.Router();
 const db = require('../config/db');
 
 
-// 1. AFFICHER TOUTES LES TÂCHES
 
 router.get('/', (req, res) => {
     let sql = 'SELECT * FROM taches WHERE 1=1';
@@ -39,7 +38,6 @@ router.get('/', (req, res) => {
     });
 });
 
-// 2. FONCTION AJOUTER UNE TACHE
 
 router.get('/ajouter', (req, res) => {
     res.render('ajouter');
@@ -63,7 +61,6 @@ router.post('/ajouter', (req, res) => {
 });
 
 
-// 3. FONCTION MODIFIER LES TACHES 
 
 router.get('/modifier/:id', (req, res) => {
     const id = req.params.id;
@@ -93,7 +90,6 @@ router.post('/modifier/:id', (req, res) => {
     });
 });
 
-// 4. FONCTION DE SUPRESSION DE TACHE 
 
 router.get('/supprimer/:id', (req, res) => {
     const id = req.params.id;
@@ -107,7 +103,6 @@ router.get('/supprimer/:id', (req, res) => {
     });
 });
 
-// 5. FONCTION DE CHANGEMENT DE STATUT 
 
 router.get('/statut/:id', (req, res) => {
     const id = req.params.id;
@@ -138,7 +133,6 @@ router.get('/statut/:id', (req, res) => {
     });
 });
 
-// FONCTION POUR LES DASHBOARDS
 
 router.get('/dashboard', (req, res) => {
     db.query('SELECT * FROM taches', (err, results) => {
